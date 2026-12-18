@@ -9,7 +9,7 @@ function reserve(ip) {
   return true;
 }
 
-module.exports = async function forge(req, res) {
+export default async function forge(req, res) {
   res.setHeader('Cache-Control', 'no-store');
   res.setHeader('X-Content-Type-Options', 'nosniff');
   const fail = status => res.writeHead(status).end();
@@ -47,7 +47,7 @@ module.exports = async function forge(req, res) {
   const controller = new AbortController();
   res.once('close', () => controller.abort());
   try {
-    const {requestGroq} = await import('../yashOS/live.js');
+    const {requestGroq} = await import('../live.js');
     const signal = AbortSignal.any([controller.signal, AbortSignal.timeout(9500)]);
     const response = await requestGroq(groq, query, previous, signal, viewport);
     if (!response.ok) {

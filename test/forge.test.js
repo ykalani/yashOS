@@ -1,7 +1,7 @@
 ﻿import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createServer} from 'node:http';
-import forge from '../../api/forge.js';
+import forge from '../api/forge.js';
 import {readApp,preview,symbols,requestGroq,fitPlayfield,controlHint} from '../live.js';
 
 const html = '<html><body>✓</body></html>';

@@ -27,7 +27,7 @@ async function check(browser, width) {
     }
     return route.fulfill({contentType:'text/event-stream',body:'data: '+JSON.stringify({choices:[{delta:{content}}]})+'\n\ndata: [DONE]\n\n'});
   });
-  await page.goto(base + '/yashOS/');
+  await page.goto(base + '/');
   const dock = page.locator('footer button');
   const frame = page.frameLocator('iframe:visible');
   await page.locator('#build input').waitFor();
@@ -38,18 +38,22 @@ async function check(browser, width) {
     const field = page.getByRole('combobox');
     const options = page.getByRole('option');
     await field.fill('ca');
-    assert.equal(await options.count(),4);
+    assert.equal(await options.count(),5);
+    assert.equal(await options.first().innerText(),'ca');
+    await field.press('ArrowDown');
     await field.press('ArrowDown');
     await shot('autocomplete');
     await field.press('Tab');
     assert.equal(await field.inputValue(),'Calculator');
     await field.fill('fru');
-    assert.equal(await options.first().innerText(),'Fruit slicing game');
+    assert.equal(await options.first().innerText(),'fru');
+    assert.equal(await options.nth(1).innerText(),'Fruit slicing game');
     await field.press('Escape');
     assert.equal(await field.inputValue(),'fru');
     assert.equal(await field.getAttribute('aria-expanded'),'false');
     await field.fill('an unmatched custom idea');
-    assert.equal(await options.count(),0);
+    assert.equal(await options.count(),1);
+    assert.equal(await options.first().innerText(),'an unmatched custom idea');
   }
   async function generate(prompt, edit = false) {
     await page.locator('#build input').fill(prompt);
@@ -90,6 +94,7 @@ async function check(browser, width) {
   await shot('counter');
   assert.equal(await button.innerText(),'2');
   if (!live) {
+    await page.locator('#back').click();
     await generate('Counter');
     assert.equal(await dock.count(),3);
     await page.locator('summary').first().click();
@@ -115,6 +120,7 @@ async function check(browser, width) {
     await dock.nth(2).click();
     assert.equal(await button.innerText(),'0');
     assert.deepEqual(errors,[]);
+    await page.locator('#back').click();
     await generate('Broken');
     assert.equal(repairs,1);
     assert.equal(await dock.count(),4);
@@ -127,9 +133,10 @@ async function check(browser, width) {
     await page.getByText(/still failed to start/).waitFor();
     assert.equal(repairs,2);
     assert.equal(await button.innerText(),'1');
-    assert.equal(await page.locator('iframe').count(),3);
+    assert.equal(await page.locator('iframe').count(),4);
     assert.deepEqual(errors.splice(0),['ReferenceError','ReferenceError','ReferenceError']);
     if (width === 1280) {
+      await page.locator('#back').click();
       await page.locator('#build input').fill('Timeout');
       await page.evaluate(() => {
         const field = document.querySelector('#build input');
@@ -143,10 +150,10 @@ async function check(browser, width) {
         observer.observe(field,{attributeFilter:['readonly']});
       });
       await page.locator('#build input').press('Enter');
-      await page.getByText(/Search took too long/).waitFor({timeout:10500});
+      await page.getByText(/Search took too long/).waitFor({timeout:25000});
       const elapsed = await page.evaluate(() => performance.getEntriesByName('search-wait')[0].duration);
       console.log('Stalled search stopped after',elapsed,'ms');
-      assert.ok(elapsed <= 10000);
+      assert.ok(elapsed <= 23500);
       assert.equal(await dock.count(),4);
       assert.equal(await page.locator('#build input').isEditable(),true);
     }

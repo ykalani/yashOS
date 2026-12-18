@@ -168,8 +168,8 @@ footer .app-icon{--tile:50px;margin:4px}
 .files:before{content:"";position:absolute;top:-9px;left:0;width:50px;height:17px;border-radius:8px 12px 0 0;background:#429de4}
 .files:after{content:"";position:absolute;inset:20px -2px 0;background:linear-gradient(#97dcff,#52b4f8);border-radius:7px 7px 10px 10px;box-shadow:inset 0 1px #dcf6ff,0 3px 6px #17496942;transform:perspective(200px) rotateX(-10deg)}
 .files div{position:absolute;left:28px;top:-21px;width:72px;height:80px;border:4px solid white;border-radius:6px;box-shadow:0 1px 6px #20354d40;background:#fff center/cover;transform-origin:50% 100%;transform:rotate(var(--angle,0deg));animation:leaf 2.4s ease-in-out infinite}
-.files div:first-child{--angle:-32deg;background-image:url(/assets/yosemite-display-brush3.webp)}
-.files div:nth-child(2){--angle:32deg;background-image:url(/assets/great-sand-dunes/painting-v12.webp);animation-delay:-1.6s}
+.files div:first-child{--angle:-32deg;background-image:url(assets/cards/yosemite-display-brush3.webp)}
+.files div:nth-child(2){--angle:32deg;background-image:url(assets/cards/great-sand-dunes-painting-v12.webp);animation-delay:-1.6s}
 .files div:last-child{animation-delay:-.8s;top:-34px;text-align:center;color:#3276d1;background:linear-gradient(#fff,#e9f2ff)}
 .files b{font-size:30px;line-height:45px}
 @keyframes leaf {

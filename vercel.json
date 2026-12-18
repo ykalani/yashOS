@@ -1,0 +1,23 @@
+{
+  "cleanUrls": true,
+  "functions": {
+    "api/forge.js": {
+      "maxDuration": 120
+    }
+  },
+  "headers": [
+    {
+      "source": "/assets/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=3600"
+        }
+      ]
+    }
+  ],
+  "framework": null,
+  "buildCommand": "",
+  "outputDirectory": ".",
+  "installCommand": ""
+}
