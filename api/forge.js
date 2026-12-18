@@ -19,8 +19,14 @@ export default async function forge(req, res) {
     return res.end(JSON.stringify({configured:Boolean(groq), provider:groq ? "GPT-OSS 120B" : null}));
   }
   if (req.method !== 'POST') return fail(405);
+  const allowedOrigins = [
+    'http://' + req.headers.host,
+    'https://' + req.headers.host,
+    'https://yash.kalani.name',
+    'https://postcardfolio.vercel.app'
+  ];
   if (!req.headers['content-type']?.startsWith('application/json') ||
-      (req.headers.origin && !['http://' + req.headers.host, 'https://' + req.headers.host].includes(req.headers.origin))) return fail(403);
+      (req.headers.origin && !allowedOrigins.includes(req.headers.origin))) return fail(403);
   if (!groq) return fail(503);
   let body = req.body;
   try {

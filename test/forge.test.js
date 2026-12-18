@@ -38,6 +38,7 @@ test('hosted API protects credentials and passes previous app to Groq', async t 
   assert.deepEqual(await (await local(url)).json(),{configured:true,provider:'GPT-OSS 120B'});
   assert.equal((await post('test','https://example.org')).status,403);
   assert.equal((await post('')).status,400);
+  assert.equal((await post('','https://yash.kalani.name')).status,400);
   assert.equal((await post('test',url,{width:'invalid',height:625})).status,400);
   t.mock.method(globalThis,'fetch',(path,init)=>{
     assert.equal(path,'https://api.groq.com/openai/v1/chat/completions');
