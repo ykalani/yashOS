@@ -2,7 +2,7 @@
 
 A macOS Finder–inspired desktop environment where every search generates a standalone interactive app on the fly using Groq's GPT-OSS 120B.
 
-Live at [yash.kalani.name/yashOS](https://yash.kalani.name/yashOS/) (proxied from the independent Vercel project at [yashos-eosin.vercel.app](https://yashos-eosin.vercel.app)). Read the architecture write-up on [Postcardfolio's Tech Blog](https://yash.kalani.name/tech-blog#yashos).
+Live at [yash.kalani.name/yashOS](https://yash.kalani.name/yashOS/) . Read the architecture write-up on [Postcardfolio's Tech Blog](https://yash.kalani.name/tech-blog#yashos).
 
 ## How it works
 
